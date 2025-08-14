@@ -1,0 +1,17 @@
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\bin\Debug\net8.0\RealTimePoll.Infrastructure.deps.json
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\bin\Debug\net8.0\RealTimePoll.Infrastructure.dll
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\bin\Debug\net8.0\RealTimePoll.Infrastructure.pdb
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\bin\Debug\net8.0\RealTimePoll.Application.dll
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\bin\Debug\net8.0\RealTimePoll.Domain.dll
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\bin\Debug\net8.0\RealTimePoll.Application.pdb
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\bin\Debug\net8.0\RealTimePoll.Domain.pdb
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\obj\Debug\net8.0\RealTimePoll.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\obj\Debug\net8.0\RealTimePoll.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\obj\Debug\net8.0\RealTimePoll.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\obj\Debug\net8.0\RealTimePoll.Infrastructure.AssemblyInfo.cs
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\obj\Debug\net8.0\RealTimePoll.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\obj\Debug\net8.0\RealTime.3BFFC6DE.Up2Date
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\obj\Debug\net8.0\RealTimePoll.Infrastructure.dll
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\obj\Debug\net8.0\refint\RealTimePoll.Infrastructure.dll
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\obj\Debug\net8.0\RealTimePoll.Infrastructure.pdb
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\obj\Debug\net8.0\ref\RealTimePoll.Infrastructure.dll

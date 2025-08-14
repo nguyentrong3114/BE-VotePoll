@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "RealTimePoll.Application/1.0.0": {
+        "dependencies": {
+          "RealTimePoll.Domain": "1.0.0"
+        },
+        "runtime": {
+          "RealTimePoll.Application.dll": {}
+        }
+      },
+      "RealTimePoll.Domain/1.0.0": {
+        "runtime": {
+          "RealTimePoll.Domain.dll": {
+            "assemblyVersion": "1.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "RealTimePoll.Application/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "RealTimePoll.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

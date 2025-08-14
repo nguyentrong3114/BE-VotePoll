@@ -1,0 +1,11 @@
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Domain\bin\Debug\net8.0\RealTimePoll.Domain.deps.json
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Domain\bin\Debug\net8.0\RealTimePoll.Domain.dll
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Domain\bin\Debug\net8.0\RealTimePoll.Domain.pdb
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Domain\obj\Debug\net8.0\RealTimePoll.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Domain\obj\Debug\net8.0\RealTimePoll.Domain.AssemblyInfoInputs.cache
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Domain\obj\Debug\net8.0\RealTimePoll.Domain.AssemblyInfo.cs
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Domain\obj\Debug\net8.0\RealTimePoll.Domain.csproj.CoreCompileInputs.cache
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Domain\obj\Debug\net8.0\RealTimePoll.Domain.dll
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Domain\obj\Debug\net8.0\refint\RealTimePoll.Domain.dll
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Domain\obj\Debug\net8.0\RealTimePoll.Domain.pdb
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Domain\obj\Debug\net8.0\ref\RealTimePoll.Domain.dll

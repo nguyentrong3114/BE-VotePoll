@@ -45,3 +45,4 @@ C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Api\obj\Debug\net8.0\refint\Rea
 C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Api\obj\Debug\net8.0\RealTimePoll.Api.pdb
 C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Api\obj\Debug\net8.0\RealTimePoll.Api.genruntimeconfig.cache
 C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Api\obj\Debug\net8.0\ref\RealTimePoll.Api.dll
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Api\obj\Debug\net8.0\RealTimePoll.Api.sourcelink.json

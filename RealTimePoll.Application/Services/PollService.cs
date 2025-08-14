@@ -12,9 +12,9 @@ public class PollService
         _pollRepository = pollRepository;
     }
 
-    public Poll CreatePoll(string roomId, string question, IEnumerable<string> options)
+    public Poll CreatePoll(string roomId, string question, IEnumerable<string> options, string? password = null)
     {
-        var poll = new Poll(roomId, question, options);
+        var poll = new Poll(roomId, question, options, password);
         _pollRepository.SavePoll(poll);
         return poll;
     }

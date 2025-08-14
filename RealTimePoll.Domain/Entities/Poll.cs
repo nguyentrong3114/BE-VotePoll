@@ -7,14 +7,14 @@ public class Poll
     public string RoomId { get; private set; }
     public string Question { get; private set; }
     public Dictionary<string, int> Options { get; private set; }
-
+    
     public List<string> Voters { get; private set; } = new();
     public string? Password;
     public bool IsPrivate { get; private set; }
     public bool IsClosed { get; private set; }
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
     public DateTime? EndTime { get; private set; }
-    public Poll(string roomId, string question, IEnumerable<string> options)
+    public Poll(string roomId, string question, IEnumerable<string> options, string? password = null)
     {
         if (string.IsNullOrWhiteSpace(roomId))
             throw new ArgumentException("RoomId cannot be empty.");
@@ -31,6 +31,8 @@ public class Poll
         RoomId = roomId;
         Question = question;
         Options = options.ToDictionary(opt => opt, _ => 0);
+        Password = password;
+        IsPrivate = !string.IsNullOrWhiteSpace(password);
     }
     public bool ValidatePassword(string? password)
     {

@@ -9,3 +9,4 @@ C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Domain\obj\Debug\net8.0\RealTim
 C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Domain\obj\Debug\net8.0\refint\RealTimePoll.Domain.dll
 C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Domain\obj\Debug\net8.0\RealTimePoll.Domain.pdb
 C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Domain\obj\Debug\net8.0\ref\RealTimePoll.Domain.dll
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Domain\obj\Debug\net8.0\RealTimePoll.Domain.sourcelink.json

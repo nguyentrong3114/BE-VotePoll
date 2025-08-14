@@ -15,3 +15,4 @@ C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\obj\Debug\net8.0
 C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\obj\Debug\net8.0\refint\RealTimePoll.Infrastructure.dll
 C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\obj\Debug\net8.0\RealTimePoll.Infrastructure.pdb
 C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\obj\Debug\net8.0\ref\RealTimePoll.Infrastructure.dll
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Infrastructure\obj\Debug\net8.0\RealTimePoll.Infrastructure.sourcelink.json

@@ -13,3 +13,4 @@ C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Application\obj\Debug\net8.0\Re
 C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Application\obj\Debug\net8.0\refint\RealTimePoll.Application.dll
 C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Application\obj\Debug\net8.0\RealTimePoll.Application.pdb
 C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Application\obj\Debug\net8.0\ref\RealTimePoll.Application.dll
+C:\Users\maith\Desktop\RealTimePoll\RealTimePoll.Application\obj\Debug\net8.0\RealTimePoll.Application.sourcelink.json

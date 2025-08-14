@@ -1,10 +1,14 @@
 {
   "version": 2,
-  "dgSpecHash": "m+qB6UTpwHA=",
+  "dgSpecHash": "hZ4A6oDEb+0=",
   "success": true,
   "projectFilePath": "C:\\Users\\maith\\Desktop\\RealTimePoll\\RealTimePoll.Infrastructure\\RealTimePoll.Infrastructure.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\maith\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\9.0.8\\microsoft.extensions.dependencyinjection.abstractions.9.0.8.nupkg.sha512"
+    "C:\\Users\\maith\\.nuget\\packages\\microsoft.aspnetcore.http.abstractions\\2.3.0\\microsoft.aspnetcore.http.abstractions.2.3.0.nupkg.sha512",
+    "C:\\Users\\maith\\.nuget\\packages\\microsoft.aspnetcore.http.features\\2.3.0\\microsoft.aspnetcore.http.features.2.3.0.nupkg.sha512",
+    "C:\\Users\\maith\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\9.0.8\\microsoft.extensions.dependencyinjection.abstractions.9.0.8.nupkg.sha512",
+    "C:\\Users\\maith\\.nuget\\packages\\microsoft.extensions.primitives\\8.0.0\\microsoft.extensions.primitives.8.0.0.nupkg.sha512",
+    "C:\\Users\\maith\\.nuget\\packages\\system.text.encodings.web\\8.0.0\\system.text.encodings.web.8.0.0.nupkg.sha512"
   ],
   "logs": []
 }

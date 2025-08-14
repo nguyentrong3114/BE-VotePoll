@@ -1,11 +1,18 @@
 using RealTimePoll.Api.Hubs;
 using RealTimePoll.Infrastructure.DependencyInjection;
+using RealTimePoll.Application.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+// Thêm HttpContextAccessor cho cookie management
+builder.Services.AddHttpContextAccessor();
+
+// Đăng ký UserService
+builder.Services.AddScoped<UserService>();
 
 // CORS cho phép frontend kết nối (tuỳ chỉnh origin của bạn)
 builder.Services.AddCors(options =>

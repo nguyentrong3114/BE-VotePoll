@@ -8,14 +8,54 @@ namespace RealTimePoll.Api.Controllers;
 public class PollsController : ControllerBase
 {
     private readonly PollService _pollService;
+    private readonly UserService _userService;
 
-    public PollsController(PollService pollService)
+    public PollsController(PollService pollService, UserService userService)
     {
         _pollService = pollService;
+        _userService = userService;
     }
     public record JoinPollRequest(string RoomId, string? Password);
 
     public record CreatePollRequest(string? RoomId, string Question, List<string> Options, string? Password);
+
+    public record CheckRoomRequest(string RoomId);
+
+    [HttpPost("check-room")]
+    public IActionResult CheckRoom([FromBody] CheckRoomRequest req)
+    {
+        if (string.IsNullOrWhiteSpace(req.RoomId))
+            return BadRequest(new { 
+                success = false, 
+                message = "RoomId is required.",
+                errorCode = "MISSING_ROOM_ID"
+            });
+
+        var userId = _userService.GetOrCreateUserId();
+
+        var poll = _pollService.GetPoll(req.RoomId.Trim());
+        if (poll == null)
+        {
+            return NotFound(new { 
+                success = false, 
+                message = "Phòng không tồn tại. Vui lòng kiểm tra lại mã phòng.",
+                errorCode = "ROOM_NOT_FOUND"
+            });
+        }
+
+        return Ok(new {
+            success = true,
+            message = "Phòng tồn tại",
+            data = new {
+                roomId = poll.RoomId,
+                question = poll.Question,
+                isPrivate = poll.IsPrivate,
+                requiresPassword = poll.IsPrivate,
+                userId = userId,
+                isClosed = poll.IsClosed
+            }
+        });
+    }
 
     [HttpPost]
     public IActionResult Create([FromBody] CreatePollRequest req)
@@ -49,9 +89,12 @@ public class PollsController : ControllerBase
                 errorCode = "MISSING_ROOM_ID"
             });
 
-        var poll = _pollService.JoinPoll(req.RoomId.Trim(), req.Password);
+        // Lấy hoặc tạo userId từ cookie (tự động xử lý)
+        var userId = _userService.GetOrCreateUserId();
+
+        var result = _pollService.JoinPollWithUserInfo(req.RoomId.Trim(), req.Password);
         
-        if (poll == null)
+        if (result == null)
         {
             // Kiểm tra xem phòng có tồn tại không
             var existingPoll = _pollService.GetPoll(req.RoomId.Trim());
@@ -67,16 +110,19 @@ public class PollsController : ControllerBase
             {
                 return Unauthorized(new { 
                     success = false, 
-                    message = "Incorrect password for private room.",
+                    message = "Mật khẩu không đúng. Vui lòng thử lại.",
                     errorCode = "WRONG_PASSWORD"
                 });
             }
         }
 
+        var joinResult = (dynamic)result;
+        var poll = joinResult.poll;
+
         return Ok(new
         {
             success = true,
-            message = "Successfully joined the poll room.",
+            message = joinResult.isNewUser ? "Chào mừng bạn lần đầu tham gia!" : "Chào mừng bạn quay lại!",
             data = new
             {
                 roomId = poll.RoomId,
@@ -84,7 +130,10 @@ public class PollsController : ControllerBase
                 options = poll.Options,
                 isPrivate = poll.IsPrivate,
                 isClosed = poll.IsClosed,
-                createdAt = poll.CreatedAt
+                createdAt = poll.CreatedAt,
+                userId = joinResult.userId,
+                isReturningUser = joinResult.isReturningUser,
+                isNewUser = joinResult.isNewUser
             }
         });
     }
@@ -94,6 +143,28 @@ public class PollsController : ControllerBase
     {
         var poll = _pollService.GetPoll(roomId);
         return poll is null ? NotFound() : Ok(poll);
+    }
+    [HttpGet("public")]
+    public IActionResult GetPublicPolls()
+    {
+        var polls = _pollService.GetPublicPolls();
+        return Ok(polls);
+    }
+    [HttpGet("{roomId}/details")]
+    public IActionResult GetDetails(string roomId)
+    {
+        var pollDetails = _pollService.GetPollDetails(roomId);
+        if (pollDetails == null)
+            return NotFound(new { 
+                success = false, 
+                message = "Poll not found.",
+                errorCode = "ROOM_NOT_FOUND"
+            });
+
+        return Ok(new { 
+            success = true, 
+            data = pollDetails 
+        });
     }
 
     private static string GenerateRoomId()

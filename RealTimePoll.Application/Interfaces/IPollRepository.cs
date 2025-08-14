@@ -8,6 +8,7 @@ public interface IPollRepository
     void SavePoll(Poll poll);
     void DeletePoll(string roomId);
     IEnumerable<Poll> GetAllPolls();
+    IEnumerable<Poll> GetPublicPolls();
     void ClosePoll(string roomId);
     void OpenPoll(string roomId);
     void UpdatePoll(Poll poll);

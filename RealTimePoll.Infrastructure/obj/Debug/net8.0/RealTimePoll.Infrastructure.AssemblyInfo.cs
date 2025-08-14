@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RealTimePoll.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d1162daad30a5d7ccc4006831c5ae4094efd0caf")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c6664fa2682cc53de3843d3938356dee880261b6")]
 [assembly: System.Reflection.AssemblyProductAttribute("RealTimePoll.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RealTimePoll.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

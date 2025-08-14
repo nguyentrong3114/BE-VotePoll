@@ -7,8 +7,16 @@ public class Poll
     public string RoomId { get; private set; }
     public string Question { get; private set; }
     public Dictionary<string, int> Options { get; private set; }
+
+    // Danh sách người tham gia phòng hiện tại
+    public List<string> Participants { get; private set; } = new();
     
-    public List<string> Voters { get; private set; } = new();
+    // Lịch sử tất cả người từng tham gia (để kiểm tra returning user)
+    public HashSet<string> AllTimeParticipants { get; private set; } = new();
+    
+    // Theo dõi ai đã vote gì: userId -> option
+    public Dictionary<string, string> UserVotes { get; private set; } = new();
+    
     public string? Password;
     public bool IsPrivate { get; private set; }
     public bool IsClosed { get; private set; }
@@ -40,7 +48,7 @@ public class Poll
         return Password != null && Password == password;
     }
 
-    public void Vote(string option)
+    public void Vote(string option, string userId)
     {
         if (IsClosed)
             throw new InvalidOperationException("Poll is closed.");
@@ -48,7 +56,62 @@ public class Poll
         if (!Options.ContainsKey(option))
             throw new InvalidOptionException(option);
 
+        // Nếu user đã vote trước đó, giảm số vote của option cũ
+        if (UserVotes.ContainsKey(userId))
+        {
+            var oldOption = UserVotes[userId];
+            Options[oldOption]--;
+        }
+
+        // Cập nhật vote mới
+        UserVotes[userId] = option;
         Options[option]++;
+    }
+
+    public void AddParticipant(string userId)
+    {
+        if (!Participants.Contains(userId))
+        {
+            Participants.Add(userId);
+        }
+        // Luôn thêm vào lịch sử (HashSet tự động loại bỏ duplicate)
+        AllTimeParticipants.Add(userId);
+    }
+
+    public bool IsReturningUser(string userId)
+    {
+        return AllTimeParticipants.Contains(userId);
+    }
+
+    public void RemoveParticipant(string userId)
+    {
+        Participants.Remove(userId);
+        // Khi user rời phòng, xóa vote của họ
+        if (UserVotes.ContainsKey(userId))
+        {
+            var option = UserVotes[userId];
+            Options[option]--;
+            UserVotes.Remove(userId);
+        }
+    }
+
+    public Dictionary<string, List<string>> GetVoteDetails()
+    {
+        var voteDetails = new Dictionary<string, List<string>>();
+        
+        // Khởi tạo danh sách cho từng option
+        foreach (var option in Options.Keys)
+        {
+            voteDetails[option] = new List<string>();
+        }
+
+        // Thêm user vào option họ đã vote
+        foreach (var userVote in UserVotes)
+        {
+            voteDetails[userVote.Value].Add(userVote.Key);
+        }
+
+        return voteDetails;
     }
     public void ClosePoll()
     {

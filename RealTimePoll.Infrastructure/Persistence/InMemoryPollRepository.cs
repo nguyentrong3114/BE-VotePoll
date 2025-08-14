@@ -9,17 +9,20 @@ public class InMemoryPollRepository : IPollRepository
 
     public void ClosePoll(string roomId)
     {
-        throw new NotImplementedException();
+        if (_polls.TryGetValue(roomId, out var poll))
+        {
+            poll.ClosePoll();
+        }
     }
 
     public void DeletePoll(string roomId)
     {
-        throw new NotImplementedException();
+        _polls.Remove(roomId);
     }
 
     public IEnumerable<Poll> GetAllPolls()
     {
-        throw new NotImplementedException();
+        return _polls.Values.ToList();
     }
 
     public Poll? GetPoll(string roomId)
@@ -28,9 +31,17 @@ public class InMemoryPollRepository : IPollRepository
         return poll;
     }
 
+    public IEnumerable<Poll> GetPublicPolls()
+    {
+        return _polls.Values.Where(p => !p.IsPrivate).ToList();
+    }
+
     public void OpenPoll(string roomId)
     {
-        throw new NotImplementedException();
+        if (_polls.TryGetValue(roomId, out var poll))
+        {
+            poll.ReopenPoll();
+        }
     }
 
     public void SavePoll(Poll poll)
@@ -40,6 +51,9 @@ public class InMemoryPollRepository : IPollRepository
 
     public void UpdatePoll(Poll poll)
     {
-        throw new NotImplementedException();
+        if (_polls.ContainsKey(poll.RoomId))
+        {
+            _polls[poll.RoomId] = poll;
+        }
     }
 }

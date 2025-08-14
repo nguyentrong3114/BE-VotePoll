@@ -340,6 +340,7 @@
       "System.Threading.Channels/8.0.0": {},
       "RealTimePoll.Application/1.0.0": {
         "dependencies": {
+          "Microsoft.AspNetCore.Http.Abstractions": "2.3.0",
           "RealTimePoll.Domain": "1.0.0"
         },
         "runtime": {
